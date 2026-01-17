@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security Alert</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: red;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+  .box {
+    border: 2px solid red;
+    padding: 30px;
+    max-width: 90%;
+  }
+  .blink {
+    animation: blink 1s infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1 class="blink">⚠ ACCESS DENIED ⚠</h1>
+  <p>Unauthorized access detected</p>
+  <p>Device status: <b>COMPROMISED</b></p>
+  <p>IP address traced...</p>
+  <p id="countdown">Shutting down in 5...</p>
+</div>
+
+<script>
+  let time = 5;
+  const countdown = document.getElementById("countdown");
+
+  const timer = setInterval(() => {
+    time--;
+    countdown.textContent = "Shutting down in " + time + "...";
+    if (time === 0) {
+      clearInterval(timer);
+      document.body.innerHTML = `
+        <div class="box">
+          <h1 style="color:lime;">😂 PRANK 😂</h1>
+          <p>No device was hacked.</p>
+          <p>You are safe 😎</p>
+        </div>
+      `;
+    }
+  }, 1000);
+
+  document.documentElement.requestFullscreen?.();
+</script>
+
+</body>
+</html>
